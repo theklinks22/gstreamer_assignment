@@ -1,0 +1,19 @@
+[Unit]
+Description=Camera Service - Video streaming and camera management service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=INSTALL_PREFIX/bin/CameraService
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Environment for display access
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=%t
+Environment=GST_DEBUG=2
+
+[Install]
+WantedBy=default.target

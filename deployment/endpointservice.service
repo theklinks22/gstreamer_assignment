@@ -1,0 +1,19 @@
+[Unit]
+Description=Endpoint Service - Video stream endpoint management service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=INSTALL_PREFIX/bin/EndpointService
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Environment for display access
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=%t
+Environment=GST_DEBUG=2
+
+[Install]
+WantedBy=default.target
